@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.0/phpunit.xsd"
+    bootstrap="tests/bootstrap.php"
+    cacheDirectory=".phpunit.cache"
+    backupGlobals="false"
+    colors="true"
+    stopOnFailure="false"
+    failOnRisky="false"
+    failOnWarning="false"
+>
+    <testsuites>
+        <testsuite name="Author Events API">
+            <directory suffix="-test.php">tests/</directory>
+            <directory suffix="Test.php">tests/</directory>
+        </testsuite>
+    </testsuites>
+
+    <coverage>
+        <include>
+            <directory suffix=".php">includes/</directory>
+        </include>
+        <exclude>
+            <!-- Exclude the entry point; it's covered indirectly -->
+            <file>author-events-api.php</file>
+        </exclude>
+    </coverage>
+
+    <php>
+        <env name="WP_PHPUNIT__TESTS_CONFIG" value="tests/wp-tests-config.php" force="false"/>
+    </php>
+</phpunit>
